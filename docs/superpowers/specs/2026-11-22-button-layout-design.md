@@ -30,7 +30,7 @@ Trackpad press  left click
 R        right click; LFn+R or RFn+R = left click, the backup should the pad stop clicking
 A        next waiting agent
 B  tap   tmux prefix, Ctrl+Space
-   hold  tab layer:  D-pad ← →  tmux previous / next window   (prefix, p / n)
+   hold  tab layer:  D-pad ← →  previous / next window in tmux, tab in zellij (Ctrl+PageUp / PageDown; 24-12-2026)
                      D-pad ↑ ↓  kitty previous / next tab     (ctrl+shift+← / →, kitty's defaults)
 X  tap   screenshot into the Mac's Claude
    hold  screenshot to the uConsole's clipboard
@@ -38,6 +38,7 @@ Y        reserved for hold-to-talk (sends F17 = XF86Launch8, unbound)
 Start    Super (hold, e.g. Super+Return opens a terminal); play/pause moves to LFn+Start
 Select   Caps Lock, unchanged: the trackpad scrolls while it is on
 Shift    both one-shot (`&sk`): a tap capitalises the next key, a hold is a normal Shift
+Ctrl, Alt   both of each one-shot the same way (Gati, 24-12-2026); Start stays a plain hold
 LFn+Space   backlight on/off (unchanged)
 RFn+Space   backlight brightness, cycling in steps of 10
 ```

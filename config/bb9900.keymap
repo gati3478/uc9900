@@ -57,8 +57,8 @@
             tapping-term-ms = <300>;
             bindings = <&kp>, <&kp>;
         };
-        // A tap is a one-shot Shift; a hold is a plain Shift. A bare &sk stays down for
-        // release-after-ms after a Shift+click, since mouse buttons don't release it.
+        // Shift, Ctrl and Alt: a tap is one-shot, a hold is the plain modifier. A bare &sk stays
+        // down for release-after-ms after a click, since mouse buttons don't release it.
         sks: sticky_shift {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -67,8 +67,6 @@
             retro-tap;
             bindings = <&kp>, <&sk>;
         };
-        ZMK_MACRO(tmux_prev, wait-ms = <0>; tap-ms = <10>; bindings = <&macro_tap &kp LC(SPACE) &kp P>;)
-        ZMK_MACRO(tmux_next, wait-ms = <0>; tap-ms = <10>; bindings = <&macro_tap &kp LC(SPACE) &kp N>;)
     };
 
     keymap {
@@ -98,7 +96,7 @@
 &kp TAB     &kp Q         &kp W      &kp E    &kp R      &kp T      &kp Y      &kp U      &kp I     &kp O   &kp P
 &kp SQT     &kp A         &kp S      &kp D    &kp F      &kp G      &kp H      &kp J      &kp K     &kp L   &kp SEMICOLON &kp ENTER        
 &sks LSHFT LSHFT   &kp Z         &kp X      &kp C    &kp V      &kp B      &kp N      &kp M      &kp COMMA &kp DOT &sks RSHFT RSHFT
-  &mo SYM   &kp LCTRL               &kp LALT              &kp SPACE           &kp RALT         &kp RCTRL     &mo UPPER        
+  &mo SYM   &sks LCTRL LCTRL        &sks LALT LALT        &kp SPACE           &sks RALT RALT   &sks RCTRL RCTRL     &mo UPPER        
             >;
         };
 
@@ -138,8 +136,8 @@
         tabs_layer {
 
             bindings = <
-        &tmux_prev                    &trans            &trans         &trans  &trans
-&kp LC(LS(LEFT))   &kp LC(LS(RIGHT)) &tmux_next       &trans                       &trans      &trans
+        &kp LC(PG_UP)                 &trans            &trans         &trans  &trans
+&kp LC(LS(LEFT))   &kp LC(LS(RIGHT)) &kp LC(PG_DN)       &trans                       &trans      &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
