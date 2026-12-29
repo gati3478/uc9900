@@ -84,12 +84,12 @@
 // |  LShift  |  Z  |  X  |  C  |  V  |  B  |  N  |  M  |  <  |  >  |  ;  |  RShift  |  
 //        |  Fn  |  LCtrl  |  Alt   |      SPACE      |   Alt   |  RCtrl   |  Fn   |  
 //        -----------------------------------------------------------------------------------------------------------------
-// The front plate holds this unit's left mouse button (Mleft) closed, so it sends nothing;
-// the trackpad press clicks left (it seated after first use, 22-11-2026) and R clicks right;
-// Fn+R clicks left as a backup, should the pad stop clicking.
+// Mleft clicks left again under the front plate fitted on 29-12-2026; the one before it held the
+// switch closed, so it sent nothing. A plate that holds it again means &none here. The trackpad
+// press clicks left too, R clicks right, and Fn+R clicks left as a backup.
 // A, X and Y send F14-F17: xkb turns those into XF86Launch5-8, which nothing binds
 // (F21-F23 become touchpad toggles). Y (F17) is reserved for hold-to-talk.
-            &kp LEFT                      &none             &mkp LCLK      &kp F17   &shot F16 F15
+            &kp LEFT                      &mkp LCLK         &mkp LCLK      &kp F17   &shot F16 F15
 &kp UP   &kp DOWN &kp RIGHT               &mkp RCLK                       &lt_hp TABS LC(SPACE)      &kp F14
 &kp ESC    &kp CAPS  &kp LGUI &kp K_MUTE    &kp LBKT   &kp RBKT   &kp FSLH   &kp MINUS  &kp  EQUAL &kp BACKSLASH                                                                                  
 &kp GRAVE  &kp N1        &kp N2     &kp N3   &kp N4     &kp N5     &kp N6     &kp N7     &kp N8    &kp N9  &kp N0 &kp BSPC

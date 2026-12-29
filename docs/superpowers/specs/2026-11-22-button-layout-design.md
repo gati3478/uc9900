@@ -27,6 +27,7 @@ Non-goals: a joystick report (ZMK has none); voice input (waits on the microphon
 
 ```
 Trackpad press  left click
+L        left click, from 29-12-2026 (below)
 R        right click; LFn+R or RFn+R = left click, the backup should the pad stop clicking
 A        next waiting agent
 B  tap   tmux prefix, Ctrl+Space
@@ -43,8 +44,10 @@ LFn+Space   backlight on/off (unchanged)
 RFn+Space   backlight brightness, cycling in steps of 10
 ```
 
-The left mouse button stays `&none`: the front plate holds this unit's left mouse button
-closed (Upgrade Path U14). The trackpad press gets left click back on trial (Gati,
+The left mouse button (L) sent nothing until 29-12-2026: the first front plate held this
+unit's switch closed (Upgrade Path U14). Under the plate fitted that day it moves and springs
+back as R does (Gati), so it is left click again; if a sweep after a flash shows it held, it
+goes back to `&none`. The trackpad press gets left click back on trial (Gati,
 22-11-2026): both positions were nulled without proving which switch jams. If the post-flash
 sweep shows left click held, flash back the previous firmware. `&bootloader` on RFn+\ and
 RFn+LFn reset stay.
