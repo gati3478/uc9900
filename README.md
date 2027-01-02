@@ -18,7 +18,7 @@ Part TWO--BLE
 
 2.RFN+ (\\|) is bootloader
 
-3.RFN+LFN is soft-reset
+3.`flash.sh`, run on the uConsole's desktop, flashes `~/kbd-flash/bb9900-zmk.uf2` (this repo's build) and keeps what the keyboard ran before
 
 
 Part Three New update need you help
