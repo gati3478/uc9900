@@ -47,7 +47,7 @@
             // released alone, is the prefix. The long term stops a timeout from deciding
             // "layer" while B is held, which would let "hold B, then c" type a bare c.
             tapping-term-ms = <30000>;
-            bindings = <&mo>, <&kp>;
+            bindings = <&mo>, <&prefix>;
             hold-trigger-key-positions = <0 5 6 7>;
         };
         shot: screenshot_hold_tap {
@@ -66,6 +66,50 @@
             tapping-term-ms = <200>;
             retro-tap;
             bindings = <&kp>, <&sk>;
+        };
+        // Under Alt a Shift is plain, and under Shift an Alt: the two together change the
+        // layout, and a one-shot left over from that would take the next letter. keep-mods,
+        // or ZMK hides the modifier that is held.
+        lsft: left_shift {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&sks LSHFT LSHFT>, <&kp LSHFT>;
+            mods = <(MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LALT|MOD_RALT)>;
+        };
+        rsft: right_shift {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&sks RSHFT RSHFT>, <&kp RSHFT>;
+            mods = <(MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LALT|MOD_RALT)>;
+        };
+        lalt: left_alt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&sks LALT LALT>, <&kp LALT>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+            keep-mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        ralt: right_alt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&sks RALT RALT>, <&kp RALT>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+            keep-mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+    };
+
+    macros {
+        // Ctrl+Start is English on the uConsole whatever the layout was (xkb's
+        // grp:lctrl_lwin_rctrl_menu): tmux and zellij know a key after the prefix by its Latin
+        // letter. No waits: with one, a letter typed fast would be sent before the prefix.
+        prefix: english_then_ctrl_space {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&kp LC(LGUI) &kp LC(SPACE)>;
         };
     };
 
@@ -87,16 +131,16 @@
 // Mleft clicks left again under the front plate fitted on 29-12-2026; the one before it held the
 // switch closed, so it sent nothing. A plate that holds it again means &none here. The trackpad
 // press clicks left too, R clicks right, and Fn+R clicks left as a backup.
-// A, X and Y send F14-F17: xkb turns those into XF86Launch5-8, which nothing binds
-// (F21-F23 become touchpad toggles). Y (F17) is reserved for hold-to-talk.
+// A, X and Y send F14-F17: xkb turns those into XF86Launch5-8, which no program binds by
+// itself (F21-F23 become touchpad toggles). Y is home, A the agent, X a screenshot.
             &kp LEFT                      &mkp LCLK         &mkp LCLK      &kp F17   &shot F16 F15
-&kp UP   &kp DOWN &kp RIGHT               &mkp RCLK                       &lt_hp TABS LC(SPACE)      &kp F14
+&kp UP   &kp DOWN &kp RIGHT               &mkp RCLK                       &lt_hp TABS 0              &kp F14
 &kp ESC    &kp CAPS  &kp LGUI &kp K_MUTE    &kp LBKT   &kp RBKT   &kp FSLH   &kp MINUS  &kp  EQUAL &kp BACKSLASH                                                                                  
 &kp GRAVE  &kp N1        &kp N2     &kp N3   &kp N4     &kp N5     &kp N6     &kp N7     &kp N8    &kp N9  &kp N0 &kp BSPC
 &kp TAB     &kp Q         &kp W      &kp E    &kp R      &kp T      &kp Y      &kp U      &kp I     &kp O   &kp P
 &kp SQT     &kp A         &kp S      &kp D    &kp F      &kp G      &kp H      &kp J      &kp K     &kp L   &kp SEMICOLON &kp ENTER        
-&sks LSHFT LSHFT   &kp Z         &kp X      &kp C    &kp V      &kp B      &kp N      &kp M      &kp COMMA &kp DOT &sks RSHFT RSHFT
-  &mo SYM   &sks LCTRL LCTRL        &sks LALT LALT        &kp SPACE           &sks RALT RALT   &sks RCTRL RCTRL     &mo UPPER        
+&lsft              &kp Z         &kp X      &kp C    &kp V      &kp B      &kp N      &kp M      &kp COMMA &kp DOT &rsft
+  &mo SYM   &sks LCTRL LCTRL        &lalt                 &kp SPACE           &ralt            &sks RCTRL RCTRL     &mo UPPER        
             >;
         };
 
@@ -104,9 +148,9 @@
         sym_layer {
 
             bindings = <
-        &kp LEFT                      &none             &none          &kp Y   &kp X
-&kp K_VOL_UP   &kp K_VOL_DN &kp RIGHT               &mkp LCLK                       &kp  B      &kp A
-&kp C_AL_SCREENSAVER  &kp C_AC_PRINT &kp C_PLAY_PAUSE  &kp K_VOL_UP &none   &none   &none   &kp F11    &kp F12   &bootloader                                                                                   
+        &kp HOME                      &none             &none          &kp Y   &kp X
+&kp K_VOL_UP   &kp K_VOL_DN &kp END                 &mkp LCLK                       &kp  B      &kp A
+&kp C_AL_SCREENSAVER  &kp C_AC_PRINT &kp C_PLAY_PAUSE  &kp K_VOL_UP &none   &none   &none   &kp F11    &kp F12   &none                                                                                         
 &none    &kp F1         &kp F2        &kp F3     &kp F4     &kp F5     &kp F6     &kp F7     &kp F8    &kp F9  &kp F10 &kp DEL
 &kp CAPSLOCK    &kp Q          &kp W         &kp E      &kp R      &kp T      &kp Y      &kp PAGE_UP      &kp INSERT     &kp O   &kp P
 &none    &kp A          &kp S         &kp D      &kp F      &kp G      &kp HOME      &kp END      &kp PAGE_DOWN     &kp L   &none &none         
@@ -120,8 +164,8 @@
         upper_layer {
 
             bindings = <
-        &kp LEFT                      &none             &none          &kp Y   &kp X
-&kp UP   &kp DOWN &kp RIGHT               &mkp LCLK                       &kp  B      &kp A
+        &kp HOME                      &none             &none          &kp Y   &kp X
+&kp UP   &kp DOWN &kp END                 &mkp LCLK                       &kp  B      &kp A
 &bt BT_CLR  &kp C_AC_PRINT &mkp C_PAUSE  &kp K_VOL_DN &none   &none   &none   &kp F11    &kp F12   &bootloader                                                                                   
 &none     &bt BT_SEL 0          &bt BT_SEL 1         &bt BT_SEL 2      &bt BT_SEL 3     &kp F5     &kp F6     &kp F7     &kp F8    &kp F9  &kp F10 &kp DEL
 &kp CAPSLOCK    &kp Q          &kp W         &kp E      &kp R      &kp T      &kp Y      &kp PAGE_UP      &kp INSERT     &kp O   &kp P

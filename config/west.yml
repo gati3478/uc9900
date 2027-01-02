@@ -7,7 +7,9 @@ manifest:
   projects:
     - name: zmk
       remote: ZitaoTech
-      revision: bbkeyboard_tp
+      # bbkeyboard_tp as it stood on 02-01-2027, the commit the firmware since
+      # 29-12-2026 is built from: a branch would bring in what nobody read.
+      revision: 6bb7b0244fa644368cbce7a4790c5edff7ecb4f5
       import: app/west.yml
   self:
     path: config
